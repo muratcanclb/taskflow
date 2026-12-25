@@ -1,0 +1,75 @@
+{
+  "Sidebar": {
+    "dashboard": "Dashboard",
+    "boards": "My Boards",
+    "projects": "Projects",
+    "calendar": "Calendar",
+    "settings": "Settings",
+    "workspace": "Workspace",
+    "help": "Help & Support"
+  },
+  "Header": {
+    "search": "Search...",
+    "createNew": "Create New",
+    "notifications": "Notifications"
+  },
+  "Dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome back! Here's what's happening with your workspace.",
+    "createProject": "Create Project",
+    "stats": {
+      "totalTasks": "Total Tasks",
+      "completed": "Completed",
+      "inProgress": "In Progress",
+      "productivity": "Productivity",
+      "comparedLastMonth": "Compared to last month",
+      "activeTasks": "Currently active tasks"
+    },
+    "projectOverview": "Project Overview",
+    "projectDescription": "Track your ongoing projects.",
+    "projectNames": {
+      "Website Redesign": "Website Redesign",
+      "Mobile Application": "Mobile Application",
+      "Marketing Campaign": "Marketing Campaign"
+    },
+    "categories": {
+      "design": "Design",
+      "development": "Development",
+      "marketing": "Marketing"
+    },
+    "tasks": "tasks",
+    "teamMembers": "Team members",
+    "productivity": "Productivity",
+    "weeklyPerformance": "Your weekly performance",
+    "completed": "Completed",
+    "remaining": "Remaining",
+    "recentTasks": "Recent Tasks",
+    "recentTasksDescription": "Keep track of your latest tasks.",
+    "viewAllTasks": "View all tasks",
+    "task": "Task",
+    "project": "Project",
+    "dueDate": "Due Date",
+    "priority": "Priority",
+    "status": "Status",
+    "taskNames": {
+      "Complete homepage design": "Complete homepage design",
+      "Review mobile UI components": "Review mobile UI components",
+      "Prepare campaign report": "Prepare campaign report",
+      "Fix responsive navigation": "Fix responsive navigation"
+    },
+    "dates": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "dec28": "Dec 28",
+      "dec29": "Dec 29"
+    },
+    "priorities": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "teamSync": "Keep your team in sync",
+    "teamSyncDescription": "Collaborate and manage projects in one place.",
+    "inviteMembers": "Invite Members"
+  }
+}

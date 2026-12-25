@@ -1,0 +1,75 @@
+{
+  "Sidebar": {
+    "dashboard": "Genel Bakış",
+    "boards": "Panolarım",
+    "projects": "Projeler",
+    "calendar": "Takvim",
+    "settings": "Ayarlar",
+    "workspace": "Çalışma Alanı",
+    "help": "Yardım ve Destek"
+  },
+  "Header": {
+    "search": "Ara...",
+    "createNew": "Yeni Oluştur",
+    "notifications": "Bildirimler"
+  },
+  "Dashboard": {
+    "title": "Genel Bakış",
+    "welcome": "Tekrar hoş geldiniz! Çalışma alanınızın güncel durumuna göz atın.",
+    "createProject": "Proje Oluştur",
+    "stats": {
+      "totalTasks": "Toplam Görev",
+      "completed": "Tamamlanan",
+      "inProgress": "Devam Eden",
+      "productivity": "Verimlilik",
+      "comparedLastMonth": "Geçen aya göre",
+      "activeTasks": "Şu anda aktif görevler"
+    },
+    "projectOverview": "Proje İlerlemesi",
+    "projectDescription": "Devam eden projelerinizi takip edin.",
+    "projectNames": {
+      "Website Redesign": "Web Sitesi Yenileme",
+      "Mobile Application": "Mobil Uygulama",
+      "Marketing Campaign": "Pazarlama Kampanyası"
+    },
+    "categories": {
+      "design": "Tasarım",
+      "development": "Yazılım",
+      "marketing": "Pazarlama"
+    },
+    "tasks": "görev",
+    "teamMembers": "Ekip üyeleri",
+    "productivity": "Verimlilik",
+    "weeklyPerformance": "Haftalık performansınız",
+    "completed": "Tamamlanan",
+    "remaining": "Kalan",
+    "recentTasks": "Son Görevler",
+    "recentTasksDescription": "Son görevlerinizi takip edin.",
+    "viewAllTasks": "Tüm görevleri gör",
+    "task": "Görev",
+    "project": "Proje",
+    "dueDate": "Bitiş Tarihi",
+    "priority": "Öncelik",
+    "status": "Durum",
+    "taskNames": {
+      "Complete homepage design": "Ana sayfa tasarımını tamamla",
+      "Review mobile UI components": "Mobil arayüz bileşenlerini incele",
+      "Prepare campaign report": "Kampanya raporunu hazırla",
+      "Fix responsive navigation": "Duyarlı navigasyonu düzelt"
+    },
+    "dates": {
+      "today": "Bugün",
+      "tomorrow": "Yarın",
+      "dec28": "28 Ara",
+      "dec29": "29 Ara"
+    },
+    "priorities": {
+      "high": "Yüksek",
+      "medium": "Orta",
+      "low": "Düşük"
+    },
+    "teamSync": "Ekibinizle uyum içinde çalışın",
+    "teamSyncDescription": "Projelerinizi tek bir yerden yönetin ve birlikte çalışın.",
+    "inviteMembers": "Üye Davet Et"
+  }
+}
