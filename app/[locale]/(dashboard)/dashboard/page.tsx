@@ -1,4 +1,5 @@
 
+import { getTranslations } from "next-intl/server";
 import {
   ListTodo,
   CheckCircle2,
@@ -15,34 +16,34 @@ import {
 
 const stats = [
   {
-    title: "Total Tasks",
+    title: "totalTasks",
     value: "128",
     change: "+12%",
-    description: "Compared to last month",
+    description: "comparedLastMonth",
     icon: ListTodo,
     color: "bg-violet-50 text-violet-600",
   },
   {
-    title: "Completed",
+    title: "completed",
     value: "86",
     change: "+8.5%",
-    description: "Compared to last month",
+    description: "comparedLastMonth",
     icon: CheckCircle2,
     color: "bg-green-50 text-green-600",
   },
   {
-    title: "In Progress",
+    title: "inProgress",
     value: "24",
     change: "+4.2%",
-    description: "Currently active tasks",
+    description: "activeTasks",
     icon: Clock3,
     color: "bg-orange-50 text-orange-600",
   },
   {
-    title: "Productivity",
+    title: "productivity",
     value: "84%",
     change: "+12.5%",
-    description: "Compared to last month",
+    description: "comparedLastMonth",
     icon: TrendingUp,
     color: "bg-blue-50 text-blue-600",
   },
@@ -51,25 +52,25 @@ const stats = [
 const projects = [
   {
     name: "Website Redesign",
-    category: "Design",
+    category: "design",
     progress: 75,
-    tasks: "18/24 tasks",
+    tasks: "18/24",
     color: "bg-violet-600",
     members: ["MC", "AK", "JD"],
   },
   {
     name: "Mobile Application",
-    category: "Development",
+    category: "development",
     progress: 45,
-    tasks: "9/20 tasks",
+    tasks: "9/20",
     color: "bg-blue-500",
     members: ["MC", "SK"],
   },
   {
     name: "Marketing Campaign",
-    category: "Marketing",
+    category: "marketing",
     progress: 90,
-    tasks: "27/30 tasks",
+    tasks: "27/30",
     color: "bg-green-500",
     members: ["AK", "JD", "SK"],
   },
@@ -79,51 +80,52 @@ const tasks = [
   {
     title: "Complete homepage design",
     project: "Website Redesign",
-    date: "Today",
-    priority: "High",
+    date: "today",
+    priority: "high",
     completed: false,
   },
   {
     title: "Review mobile UI components",
     project: "Mobile Application",
-    date: "Tomorrow",
-    priority: "Medium",
+    date: "tomorrow",
+    priority: "medium",
     completed: false,
   },
   {
     title: "Prepare campaign report",
     project: "Marketing Campaign",
-    date: "Dec 28",
-    priority: "Low",
+    date: "dec28",
+    priority: "low",
     completed: true,
   },
   {
     title: "Fix responsive navigation",
     project: "Website Redesign",
-    date: "Dec 29",
-    priority: "High",
+    date: "dec29",
+    priority: "high",
     completed: false,
   },
 ];
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const t = await getTranslations("Dashboard");
+
   return (
     <div className="space-y-8">
-
       {/* Page Heading */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">
-            Dashboard
+            {t("title")}
           </h1>
           <p className="mt-1 text-sm text-gray-500">
-            Welcome back! Here's what's happening with your workspace.
+            {t("welcome")}
           </p>
         </div>
 
         <button className="flex items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-700">
           <Plus size={18} />
-          Create Project
+          {t("createProject")}
         </button>
       </div>
 
@@ -149,12 +151,14 @@ export default function DashboardPage() {
               </div>
 
               <div className="mt-5">
-                <p className="text-sm text-gray-500">{stat.title}</p>
+                <p className="text-sm text-gray-500">
+                  {t(`stats.${stat.title}`)}
+                </p>
                 <h2 className="mt-1 text-3xl font-bold text-gray-900">
                   {stat.value}
                 </h2>
                 <p className="mt-2 text-xs text-gray-400">
-                  {stat.description}
+                  {t(`stats.${stat.description}`)}
                 </p>
               </div>
             </div>
@@ -164,16 +168,15 @@ export default function DashboardPage() {
 
       {/* Main Content */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-
         {/* Projects */}
         <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm xl:col-span-2">
           <div className="mb-6 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold text-gray-900">
-                Project Overview
+                {t("projectOverview")}
               </h2>
               <p className="mt-1 text-sm text-gray-400">
-                Track your ongoing projects.
+                {t("projectDescription")}
               </p>
             </div>
 
@@ -188,10 +191,10 @@ export default function DashboardPage() {
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h3 className="text-sm font-semibold text-gray-800">
-                      {project.name}
+                      {t(`projectNames.${project.name}`)}
                     </h3>
                     <p className="mt-1 text-xs text-gray-400">
-                      {project.category} · {project.tasks}
+                      {t(`categories.${project.category}`)} · {project.tasks} {t("tasks")}
                     </p>
                   </div>
 
@@ -220,7 +223,7 @@ export default function DashboardPage() {
                   </div>
 
                   <span className="text-xs text-gray-400">
-                    Team members
+                    {t("teamMembers")}
                   </span>
                 </div>
               </div>
@@ -233,10 +236,10 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold text-gray-900">
-                Productivity
+                {t("productivity")}
               </h2>
               <p className="mt-1 text-sm text-gray-400">
-                Your weekly performance
+                {t("weeklyPerformance")}
               </p>
             </div>
             <TrendingUp size={20} className="text-violet-600" />
@@ -255,7 +258,7 @@ export default function DashboardPage() {
                   84%
                 </span>
                 <span className="mt-1 text-xs text-gray-400">
-                  Productivity
+                  {t("productivity")}
                 </span>
               </div>
             </div>
@@ -265,7 +268,9 @@ export default function DashboardPage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-violet-600" />
-                <span className="text-sm text-gray-500">Completed</span>
+                <span className="text-sm text-gray-500">
+                  {t("completed")}
+                </span>
               </div>
               <span className="text-sm font-semibold text-gray-800">84%</span>
             </div>
@@ -273,7 +278,9 @@ export default function DashboardPage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-violet-100" />
-                <span className="text-sm text-gray-500">Remaining</span>
+                <span className="text-sm text-gray-500">
+                  {t("remaining")}
+                </span>
               </div>
               <span className="text-sm font-semibold text-gray-800">16%</span>
             </div>
@@ -286,15 +293,15 @@ export default function DashboardPage() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 p-6">
           <div>
             <h2 className="text-lg font-bold text-gray-900">
-              Recent Tasks
+              {t("recentTasks")}
             </h2>
             <p className="mt-1 text-sm text-gray-400">
-              Keep track of your latest tasks.
+              {t("recentTasksDescription")}
             </p>
           </div>
 
           <button className="text-sm font-semibold text-violet-600 hover:text-violet-700">
-            View all tasks →
+            {t("viewAllTasks")} →
           </button>
         </div>
 
@@ -302,11 +309,11 @@ export default function DashboardPage() {
           <table className="w-full min-w-[650px] text-left">
             <thead className="bg-gray-50">
               <tr className="text-xs uppercase tracking-wider text-gray-400">
-                <th className="px-6 py-4 font-medium">Task</th>
-                <th className="px-6 py-4 font-medium">Project</th>
-                <th className="px-6 py-4 font-medium">Due Date</th>
-                <th className="px-6 py-4 font-medium">Priority</th>
-                <th className="px-6 py-4 font-medium">Status</th>
+                <th className="px-6 py-4 font-medium">{t("task")}</th>
+                <th className="px-6 py-4 font-medium">{t("project")}</th>
+                <th className="px-6 py-4 font-medium">{t("dueDate")}</th>
+                <th className="px-6 py-4 font-medium">{t("priority")}</th>
+                <th className="px-6 py-4 font-medium">{t("status")}</th>
               </tr>
             </thead>
 
@@ -320,46 +327,54 @@ export default function DashboardPage() {
                       ) : (
                         <Circle size={19} className="text-gray-300" />
                       )}
-                      <span className={`text-sm font-medium ${
-                        task.completed
-                          ? "text-gray-400 line-through"
-                          : "text-gray-700"
-                      }`}>
-                        {task.title}
+                      <span
+                        className={`text-sm font-medium ${
+                          task.completed
+                            ? "text-gray-400 line-through"
+                            : "text-gray-700"
+                        }`}
+                      >
+                        {t(`taskNames.${task.title}`)}
                       </span>
                     </div>
                   </td>
 
                   <td className="px-6 py-4 text-sm text-gray-500">
-                    {task.project}
+                    {t(`projectNames.${task.project}`)}
                   </td>
 
                   <td className="px-6 py-4 text-sm text-gray-500">
                     <span className="flex items-center gap-2">
                       <CalendarDays size={15} />
-                      {task.date}
+                      {t(`dates.${task.date}`)}
                     </span>
                   </td>
 
                   <td className="px-6 py-4">
-                    <span className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
-                      task.priority === "High"
-                        ? "bg-red-50 text-red-600"
-                        : task.priority === "Medium"
-                        ? "bg-orange-50 text-orange-600"
-                        : "bg-green-50 text-green-600"
-                    }`}>
-                      {task.priority}
+                    <span
+                      className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
+                        task.priority === "high"
+                          ? "bg-red-50 text-red-600"
+                          : task.priority === "medium"
+                            ? "bg-orange-50 text-orange-600"
+                            : "bg-green-50 text-green-600"
+                      }`}
+                    >
+                      {t(`priorities.${task.priority}`)}
                     </span>
                   </td>
 
                   <td className="px-6 py-4">
-                    <span className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
-                      task.completed
-                        ? "bg-green-50 text-green-600"
-                        : "bg-blue-50 text-blue-600"
-                    }`}>
-                      {task.completed ? "Completed" : "In Progress"}
+                    <span
+                      className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
+                        task.completed
+                          ? "bg-green-50 text-green-600"
+                          : "bg-blue-50 text-blue-600"
+                      }`}
+                    >
+                      {task.completed
+                        ? t("stats.completed")
+                        : t("stats.inProgress")}
                     </span>
                   </td>
                 </tr>
@@ -377,16 +392,16 @@ export default function DashboardPage() {
           </div>
           <div>
             <p className="text-sm font-semibold text-gray-800">
-              Keep your team in sync
+              {t("teamSync")}
             </p>
             <p className="mt-1 text-xs text-gray-500">
-              Collaborate and manage projects in one place.
+              {t("teamSyncDescription")}
             </p>
           </div>
         </div>
 
         <button className="rounded-lg bg-violet-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-violet-700">
-          Invite Members
+          {t("inviteMembers")}
         </button>
       </div>
     </div>
