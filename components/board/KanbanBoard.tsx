@@ -2,7 +2,10 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
+import AssigneeFilter from "./AssigneeFilter";
+import AssigneeSelect from "./AssigneeSelect";
+import TaskCard from "./TaskCard";
 import { createTaskId, getTasks, saveTasks, subscribe } from "@/services/board.service";
 import { COLUMNS, type ColumnId, type Priority, type Task } from "@/types/board";
 
@@ -11,12 +14,6 @@ const columnColors: Record<ColumnId, string> = {
   inProgress: "border-blue-500",
   review: "border-orange-500",
   done: "border-green-500",
-};
-
-const priorityColors: Record<Priority, string> = {
-  high: "bg-red-50 text-red-600",
-  medium: "bg-orange-50 text-orange-600",
-  low: "bg-green-50 text-green-600",
 };
 
 const serverSnapshot = () => null;
@@ -33,6 +30,10 @@ export default function KanbanBoard({ boardId }: { boardId: string }) {
   const [title, setTitle] = useState("");
   const [priority, setPriority] = useState<Priority>("medium");
 
+  // null: herkes, "": atanmamış
+  const [filter, setFilter] = useState<string | null>(null);
+  const [assigneeId, setAssigneeId] = useState("");
+
   if (!tasks) return <p className="text-sm text-gray-500">{t("loading")}</p>;
 
   const move = (id: string, column: ColumnId) => {
@@ -41,21 +42,33 @@ export default function KanbanBoard({ boardId }: { boardId: string }) {
     saveTasks(boardId, [...tasks.filter((item) => item.id !== id), { ...task, column }]);
   };
 
+  const assign = (id: string, nextId: string) => {
+    saveTasks(
+      boardId,
+      tasks.map((item) => (item.id === id ? { ...item, assigneeId: nextId || undefined } : item)),
+    );
+  };
+
   const addTask = (e: React.FormEvent, column: ColumnId) => {
     e.preventDefault();
     if (!title.trim()) return;
     saveTasks(boardId, [
       ...tasks,
-      { id: createTaskId(), column, priority, title: title.trim() },
+      { id: createTaskId(), column, priority, assigneeId: assigneeId || undefined, title: title.trim() },
     ]);
     setTitle("");
     setAdding(null);
   };
 
   return (
-    <div className="flex snap-x gap-4 overflow-x-auto pb-4">
+    <div className="space-y-4">
+      <AssigneeFilter value={filter} onChange={setFilter} />
+
+      <div className="flex snap-x gap-4 overflow-x-auto pb-4">
       {COLUMNS.map((column) => {
-        const items = tasks.filter((task) => task.column === column);
+        const items = tasks.filter(
+          (task) => task.column === column && (filter === null || (task.assigneeId ?? "") === filter),
+        );
 
         return (
           <section
@@ -74,50 +87,18 @@ export default function KanbanBoard({ boardId }: { boardId: string }) {
             </h2>
 
             <ul className="space-y-3">
-              {items.map((task) => {
-                const name = task.titleKey ? t(`samples.${task.titleKey}`) : task.title;
-
-                return (
-                  <li
-                    key={task.id}
-                    draggable
-                    onDragStart={(e) => {
-                      e.dataTransfer.setData("text/plain", task.id);
-                      setDraggedId(task.id);
-                    }}
-                    onDragEnd={() => setDraggedId(null)}
-                    className={`cursor-grab rounded-xl border border-gray-200 bg-white p-4 shadow-sm ${draggedId === task.id ? "opacity-40" : ""}`}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="min-w-0 break-words text-sm font-medium text-gray-800">{name}</p>
-                      <button
-                        onClick={() => saveTasks(boardId, tasks.filter((item) => item.id !== task.id))}
-                        aria-label={`${t("delete")}: ${name}`}
-                        className="rounded p-1 text-gray-400 hover:bg-red-50 hover:text-red-600"
-                      >
-                        <Trash2 size={15} />
-                      </button>
-                    </div>
-
-                    <div className="mt-3 flex items-center justify-between gap-2">
-                      <span className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${priorityColors[task.priority]}`}>
-                        {t(`priorities.${task.priority}`)}
-                      </span>
-                      {/* Dokunmatik ekran ve klavye için sürüklemeye alternatif */}
-                      <select
-                        value={task.column}
-                        onChange={(e) => move(task.id, e.target.value as ColumnId)}
-                        aria-label={`${t("move")}: ${name}`}
-                        className="rounded-lg border border-gray-200 bg-white px-1 py-1 text-xs text-gray-600"
-                      >
-                        {COLUMNS.map((option) => (
-                          <option key={option} value={option}>{t(`columns.${option}`)}</option>
-                        ))}
-                      </select>
-                    </div>
-                  </li>
-                );
-              })}
+              {items.map((task) => (
+                <TaskCard
+                  key={task.id}
+                  task={task}
+                  dragged={draggedId === task.id}
+                  onDragStart={() => setDraggedId(task.id)}
+                  onDragEnd={() => setDraggedId(null)}
+                  onMove={(target) => move(task.id, target)}
+                  onAssign={(assigneeId) => assign(task.id, assigneeId)}
+                  onDelete={() => saveTasks(boardId, tasks.filter((item) => item.id !== task.id))}
+                />
+              ))}
             </ul>
 
             {adding === column ? (
@@ -141,6 +122,7 @@ export default function KanbanBoard({ boardId }: { boardId: string }) {
                     <option key={option} value={option}>{t(`priorities.${option}`)}</option>
                   ))}
                 </select>
+                <AssigneeSelect value={assigneeId} onChange={setAssigneeId} />
                 <div className="flex gap-2">
                   <button type="submit" className="rounded-lg bg-violet-600 px-4 py-2 text-xs font-semibold text-white hover:bg-violet-700">
                     {t("add")}
@@ -152,7 +134,7 @@ export default function KanbanBoard({ boardId }: { boardId: string }) {
               </form>
             ) : (
               <button
-                onClick={() => { setAdding(column); setTitle(""); }}
+                onClick={() => { setAdding(column); setTitle(""); setAssigneeId(filter ?? ""); }}
                 className="mt-3 flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-medium text-gray-500 hover:bg-gray-200 hover:text-violet-700"
               >
                 <Plus size={16} />
@@ -162,6 +144,7 @@ export default function KanbanBoard({ boardId }: { boardId: string }) {
           </section>
         );
       })}
+      </div>
     </div>
   );
 }
