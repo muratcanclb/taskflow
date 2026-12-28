@@ -9,13 +9,14 @@ import {
   Menu,
   Plus,
 } from "lucide-react";
-
+import { useTranslations } from "next-intl";
 export default function Header({
   onMenuClick,
 }: {
   onMenuClick?: () => void;
 }) {
   const [search, setSearch] = useState("");
+  const t = useTranslations("Header");
   return (
     <header className="sticky top-0 z-30 flex h-20 shrink-0 items-center justify-between border-b border-gray-100 bg-white px-5 md:px-8">
       <div className="flex items-center gap-4">
@@ -28,10 +29,10 @@ export default function Header({
         </button>
         <div>
           <h1 className="text-lg font-semibold text-gray-800">
-            My Workspace
+            {t(`myWorkspace`)}
           </h1>
           <p className="hidden text-xs text-gray-400 sm:block">
-            Manage your work and projects
+            {t(`description`)}
           </p>
         </div>
       </div>
@@ -41,7 +42,7 @@ export default function Header({
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search anything..."
+            placeholder= {t(`search`)}
             className="w-36 bg-transparent text-sm outline-none placeholder:text-gray-400 md:w-52"
           />
           <kbd className="hidden rounded border border-gray-200 bg-white px-1.5 py-0.5 text-[10px] text-gray-400 md:block">
@@ -50,7 +51,7 @@ export default function Header({
         </div>
         <button className="hidden items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm shadow-violet-200 transition hover:bg-violet-700 sm:flex">
           <Plus size={17} />
-          Create New
+          {t(`createNew`)}
         </button>
         <button
           aria-label="Notifications"

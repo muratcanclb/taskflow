@@ -3,11 +3,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-
+import { useTranslations } from "next-intl";
+import { Check, Eye, EyeOff } from "lucide-react";
 export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
+  const t = useTranslations("Register");
+  const tLogin = useTranslations("Login");
   return (
     <main className="min-h-screen grid lg:grid-cols-2 bg-white">
 
@@ -19,21 +21,20 @@ export default function RegisterPage() {
 
         <div className="max-w-lg">
           <h1 className="text-5xl font-bold leading-tight mb-6">
-            Start organizing
+            {t(`tagLine1`)}
             <br />
-            your workflow.
+            {t(`tagLine2`)}
           </h1>
 
           <p className="text-gray-400 text-lg leading-relaxed">
-            Create your account and take control of your projects.
-            Manage tasks, track progress and achieve more with TaskFlow.
+            {t(`description`)}
           </p>
 
           <div className="mt-10 space-y-5">
             {[
-              "Organize all your tasks in one place",
-              "Track your project progress",
-              "Collaborate and stay productive",
+              t(`task1`),
+              t(`task2`),
+              t(`task3`),
             ].map((item) => (
               <div key={item} className="flex items-center gap-3">
                 <span className="flex items-center justify-center w-6 h-6 rounded-full bg-violet-500/20 text-violet-400">
@@ -60,11 +61,8 @@ export default function RegisterPage() {
 
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-gray-900">
-              Create an account
+              {t(`title`)}
             </h2>
-            <p className="text-gray-500 mt-2">
-              Get started with your free TaskFlow account.
-            </p>
           </div>
 
           <form className="space-y-5">
@@ -72,7 +70,7 @@ export default function RegisterPage() {
             {/* Full Name */}
             <div>
               <label className="block text-sm font-medium mb-2 text-gray-700">
-                Full name
+                {t(`fullName`)}
               </label>
               <input
                 type="text"
@@ -86,7 +84,7 @@ export default function RegisterPage() {
             {/* Email */}
             <div>
               <label className="block text-sm font-medium mb-2 text-gray-700">
-                Email address
+                {tLogin(`emailAddress`)}
               </label>
               <input
                 type="email"
@@ -100,13 +98,13 @@ export default function RegisterPage() {
             {/* Password */}
             <div>
               <label className="block text-sm font-medium mb-2 text-gray-700">
-                Password
+                {tLogin(`password`)}
               </label>
 
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
-                  placeholder="Create a password"
+                  placeholder={t(`createPassword`)}
                   required
                   minLength={8}
                   autoComplete="new-password"
@@ -116,9 +114,10 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-3 text-sm text-gray-500"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-purple-600 transition-colors"
+                  aria-label={showPassword ? t("hide") : t("show")}
                 >
-                  {showPassword ? "Hide" : "Show"}
+                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                 </button>
               </div>
             </div>
@@ -126,7 +125,7 @@ export default function RegisterPage() {
             {/* Confirm Password */}
             <div>
               <label className="block text-sm font-medium mb-2 text-gray-700">
-                Confirm password
+                {t(`confirmPassword`)}
               </label>
 
               <div className="relative">
@@ -141,12 +140,11 @@ export default function RegisterPage() {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    setShowConfirmPassword(!showConfirmPassword)
-                  }
-                  className="absolute right-4 top-3 text-sm text-gray-500"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-purple-600 transition-colors"
+                  aria-label={showPassword ? t("hide") : t("show")}
                 >
-                  {showConfirmPassword ? "Hide" : "Show"}
+                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                 </button>
               </div>
             </div>
@@ -160,13 +158,13 @@ export default function RegisterPage() {
                 className="mt-1 accent-violet-600"
               />
               <label htmlFor="terms" className="text-sm text-gray-600">
-                I agree to the{" "}
+                {t(`agree`)}{" "}
                 <Link href="/terms" className="text-violet-600 hover:underline">
-                  Terms of Service
+                   {t(`terms`)}
                 </Link>{" "}
-                and{" "}
+                 {t(`and`)}{" "}
                 <Link href="/privacy" className="text-violet-600 hover:underline">
-                  Privacy Policy
+                   {t(`privacy`)}
                 </Link>.
               </label>
             </div>
@@ -176,7 +174,7 @@ export default function RegisterPage() {
               type="submit"
               className="w-full bg-violet-600 hover:bg-violet-700 text-white font-medium py-3 rounded-lg transition"
             >
-              Create account
+              {t(`createAccount`)}
             </button>
 
           </form>
@@ -184,7 +182,7 @@ export default function RegisterPage() {
           <div className="relative my-7">
             <div className="border-t border-gray-200" />
             <span className="absolute left-1/2 -translate-x-1/2 -top-3 bg-white px-3 text-sm text-gray-400">
-              OR
+              {tLogin(`or`)}
             </span>
           </div>
 
@@ -192,16 +190,16 @@ export default function RegisterPage() {
             type="button"
             className="w-full border border-gray-200 rounded-lg py-3 font-medium text-gray-700 hover:bg-gray-50 transition"
           >
-            Continue with Google
+            {tLogin(`continueWithGoogle`)}
           </button>
 
           <p className="text-center text-sm text-gray-500 mt-8">
-            Already have an account?{" "}
+            {t(`alreadyHaveAccount`)}{" "}
             <Link
               href="/login"
               className="text-violet-600 font-semibold hover:underline"
             >
-              Sign in
+              {tLogin(`signIn`)}
             </Link>
           </p>
 

@@ -1,12 +1,13 @@
-
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
-
+import { useTranslations } from "next-intl";
+import { Check, Eye, EyeOff } from "lucide-react";
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
-
+  const [rememberMe, setRememberMe] = useState(false);
+  const t = useTranslations("Login");
   return (
     <main className="min-h-screen grid lg:grid-cols-2 bg-white">
 
@@ -18,14 +19,13 @@ export default function LoginPage() {
 
         <div className="max-w-lg">
           <h1 className="text-5xl font-bold leading-tight mb-6">
-            Organize your work.
+            {t(`tagLine1`)}
             <br />
-            Achieve more.
+            {t(`tagLine2`)}
           </h1>
 
           <p className="text-gray-400 text-lg leading-relaxed">
-            Manage your projects, organize tasks and
-            keep your team moving forward with TaskFlow.
+            {t(`description`)}
           </p>
         </div>
 
@@ -44,10 +44,10 @@ export default function LoginPage() {
 
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-gray-900">
-              Welcome back
+              {t(`title`)}
             </h2>
             <p className="text-gray-500 mt-2">
-              Please enter your details to sign in.
+              {t(`helpMessage`)}
             </p>
           </div>
 
@@ -55,7 +55,7 @@ export default function LoginPage() {
 
             <div>
               <label className="block text-sm font-medium mb-2 text-gray-700">
-                Email address
+                {t(`emailAddress`)}
               </label>
               <input
                 type="email"
@@ -68,38 +68,58 @@ export default function LoginPage() {
             <div>
               <div className="flex justify-between mb-2">
                 <label className="text-sm font-medium text-gray-700">
-                  Password
+                  {t(`password`)}
                 </label>
                 <Link
                   href="/forgot-password"
                   className="text-sm text-violet-600 hover:text-violet-700"
                 >
-                  Forgot password?
+                  {t(`forgotPassword`)}
                 </Link>
               </div>
-
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
-                  required
-                  className="w-full border border-gray-200 rounded-lg px-4 py-3 pr-20 outline-none focus:ring-2 focus:ring-violet-500"
+                  placeholder={t("enterPassword")}
+                  className="w-full rounded-lg border border-gray-300 px-4 py-3 pr-12 focus:border-purple-500 focus:outline-none"
                 />
 
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-3 text-sm text-gray-500"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-purple-600 transition-colors"
+                  aria-label={showPassword ? t("hide") : t("show")}
                 >
-                  {showPassword ? "Hide" : "Show"}
+                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                 </button>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <input type="checkbox" id="remember" />
-              <label htmlFor="remember" className="text-sm text-gray-600">
-                Remember me
+              <label className="flex items-center gap-2.5 cursor-pointer group">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="peer sr-only"
+                />
+
+                <span className="w-5 h-5 rounded-md border-2 border-gray-300
+  flex items-center justify-center transition-all
+  peer-checked:bg-purple-600
+  peer-checked:border-purple-600
+  peer-focus-visible:ring-2
+  peer-focus-visible:ring-purple-300">
+
+                  <Check
+                    size={13}
+                    className="text-white opacity-0 peer-checked:opacity-100"
+                  />
+                </span>
+
+                <span className="text-sm text-gray-600 group-hover:text-purple-500 transition-colors">
+                  {t("rememberMe")}
+                </span>
               </label>
             </div>
 
@@ -107,7 +127,7 @@ export default function LoginPage() {
               type="submit"
               className="w-full bg-violet-600 hover:bg-violet-700 text-white font-medium py-3 rounded-lg transition"
             >
-              Sign in
+              {t(`signIn`)}
             </button>
 
           </form>
@@ -115,7 +135,7 @@ export default function LoginPage() {
           <div className="relative my-7">
             <div className="border-t border-gray-200" />
             <span className="absolute left-1/2 -translate-x-1/2 -top-3 bg-white px-3 text-sm text-gray-400">
-              OR
+              {t(`or`)}
             </span>
           </div>
 
@@ -123,16 +143,16 @@ export default function LoginPage() {
             type="button"
             className="w-full border border-gray-200 rounded-lg py-3 font-medium text-gray-700 hover:bg-gray-50 transition"
           >
-            Continue with Google
+            {t(`continueWithGoogle`)}
           </button>
 
           <p className="text-center text-sm text-gray-500 mt-8">
-            Don't have an account?{" "}
+            {t(`dontHaveAccount`)} {" "}
             <Link
               href="/register"
               className="text-violet-600 font-semibold hover:underline"
             >
-              Sign up
+              {t(`signUp`)}
             </Link>
           </p>
 
