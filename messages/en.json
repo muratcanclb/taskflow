@@ -107,6 +107,10 @@
       "components": "Review mobile UI components",
       "navigation": "Fix responsive navigation",
       "report": "Prepare campaign report"
-    }
+    },
+    "assignee": "Assignee",
+    "unassigned": "Unassigned",
+    "everyone": "Everyone",
+    "filter": "Filter by assignee"
   }
 }

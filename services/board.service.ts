@@ -1,12 +1,19 @@
-import type { Task } from "@/types/board";
+import type { Member, Task } from "@/types/board";
+
+export const MEMBERS: Member[] = [
+  { id: "mc", name: "Murat Can", initials: "MC", color: "bg-violet-100 text-violet-700" },
+  { id: "ak", name: "Ayşe Kaya", initials: "AK", color: "bg-cyan-100 text-cyan-800" },
+  { id: "jd", name: "John Doe", initials: "JD", color: "bg-orange-100 text-orange-800" },
+  { id: "sk", name: "Selin Koç", initials: "SK", color: "bg-green-100 text-green-800" },
+];
 
 // Şimdilik görevler tarayıcıda saklanıyor. API gelince yalnızca bu dosya değişecek.
 const SEED: Task[] = [
-  { id: "1", column: "todo", priority: "high", titleKey: "homepage" },
+  { id: "1", assigneeId: "mc", column: "todo", priority: "high", titleKey: "homepage" },
   { id: "2", column: "todo", priority: "low", titleKey: "content" },
-  { id: "3", column: "inProgress", priority: "medium", titleKey: "components" },
-  { id: "4", column: "review", priority: "high", titleKey: "navigation" },
-  { id: "5", column: "done", priority: "low", titleKey: "report" },
+  { id: "3", assigneeId: "ak", column: "inProgress", priority: "medium", titleKey: "components" },
+  { id: "4", assigneeId: "jd", column: "review", priority: "high", titleKey: "navigation" },
+  { id: "5", assigneeId: "sk", column: "done", priority: "low", titleKey: "report" },
 ];
 
 const cache = new Map<string, Task[]>();

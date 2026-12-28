@@ -6,6 +6,7 @@ export type Task = {
   id: string;
   column: ColumnId;
   priority: Priority;
+  assigneeId?: string;
   // Örnek görevler çeviri anahtarı, kullanıcının eklediği görevler düz metin taşır.
   titleKey?: string;
   title?: string;
@@ -16,3 +17,10 @@ export const BOARDS = [
   { id: "mobile-application", nameKey: "mobile", color: "bg-cyan-500" },
   { id: "marketing-campaign", nameKey: "marketing", color: "bg-orange-500" },
 ] as const;
+
+export type Member = {
+  id: string;
+  name: string;
+  initials: string;
+  color: string;
+};

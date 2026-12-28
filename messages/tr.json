@@ -107,6 +107,10 @@
       "components": "Mobil arayüz bileşenlerini incele",
       "navigation": "Duyarlı navigasyonu düzelt",
       "report": "Kampanya raporunu hazırla"
-    }
+    },
+    "assignee": "Atanan kişi",
+    "unassigned": "Atanmamış",
+    "everyone": "Herkes",
+    "filter": "Kişiye göre filtrele"
   }
 }
