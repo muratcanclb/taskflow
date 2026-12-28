@@ -2,13 +2,9 @@
 
 Next.js ve TypeScript ile geliştirdiğim görev yönetimi uygulaması.
 
-## Ekran Görüntüleri
+## 🌐 Live Demo 
 
-### Dashboard
-![Dashboard](docs/dashboardenpage.png)
-
-### Kayıt Sayfası
-![Giriş sayfası](docs/registerpage.png)
+https://taskflow-eight-jade.vercel.app/tr/boards/website-redesign
 
 ## Teknolojiler
 
