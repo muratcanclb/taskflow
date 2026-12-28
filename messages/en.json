@@ -71,5 +71,42 @@
     "teamSync": "Keep your team in sync",
     "teamSyncDescription": "Collaborate and manage projects in one place.",
     "inviteMembers": "Invite Members"
+  },
+  "Board": {
+    "title": "My Boards",
+    "description": "Choose a board to organize your tasks.",
+    "back": "Back to boards",
+    "hint": "Drag cards or pick a status from the list.",
+    "loading": "Loading...",
+    "add": "Add",
+    "addTask": "Add task",
+    "cancel": "Cancel",
+    "taskTitle": "Task title",
+    "priority": "Priority",
+    "move": "Move",
+    "delete": "Delete",
+    "names": {
+      "website": "Website Redesign",
+      "mobile": "Mobile Application",
+      "marketing": "Marketing Campaign"
+    },
+    "columns": {
+      "todo": "To Do",
+      "inProgress": "In Progress",
+      "review": "In Review",
+      "done": "Done"
+    },
+    "priorities": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "samples": {
+      "homepage": "Complete homepage design",
+      "content": "Write page copy",
+      "components": "Review mobile UI components",
+      "navigation": "Fix responsive navigation",
+      "report": "Prepare campaign report"
+    }
   }
 }
