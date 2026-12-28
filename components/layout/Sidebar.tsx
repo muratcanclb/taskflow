@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import {
 LayoutDashboard,
 KanbanSquare,
@@ -130,19 +129,6 @@ return (
     </div>
 
     <div className="mt-auto space-y-4 p-5">
-      <div className="rounded-2xl border border-violet-400/20 bg-gradient-to-br from-violet-600/20 to-indigo-600/10 p-4">
-        <div className="mb-3 flex items-center gap-2 text-violet-300">
-          <Zap size={17} />
-          <span className="text-sm font-semibold">Upgrade Plan</span>
-        </div>
-        <p className="text-xs leading-5 text-gray-400">
-          Unlock more features and improve your team's productivity.
-        </p>
-        <button className="mt-4 w-full rounded-lg bg-violet-600 py-2.5 text-xs font-semibold hover:bg-violet-500">
-          Explore Plans
-        </button>
-      </div>
-
       <nav className="space-y-1 border-t border-white/10 pt-4">
         <Link href="/settings" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-white">
           <Settings size={18} />

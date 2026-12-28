@@ -71,5 +71,42 @@
     "teamSync": "Ekibinizle uyum içinde çalışın",
     "teamSyncDescription": "Projelerinizi tek bir yerden yönetin ve birlikte çalışın.",
     "inviteMembers": "Üye Davet Et"
+  },
+  "Board": {
+    "title": "Panolarım",
+    "description": "Görevlerinizi düzenlemek için bir pano seçin.",
+    "back": "Panolara dön",
+    "hint": "Kartları sürükleyin veya listeden durum seçin.",
+    "loading": "Yükleniyor...",
+    "add": "Ekle",
+    "addTask": "Görev ekle",
+    "cancel": "Vazgeç",
+    "taskTitle": "Görev başlığı",
+    "priority": "Öncelik",
+    "move": "Taşı",
+    "delete": "Sil",
+    "names": {
+      "website": "Web Sitesi Yenileme",
+      "mobile": "Mobil Uygulama",
+      "marketing": "Pazarlama Kampanyası"
+    },
+    "columns": {
+      "todo": "Yapılacak",
+      "inProgress": "Devam Ediyor",
+      "review": "İncelemede",
+      "done": "Tamamlandı"
+    },
+    "priorities": {
+      "high": "Yüksek",
+      "medium": "Orta",
+      "low": "Düşük"
+    },
+    "samples": {
+      "homepage": "Ana sayfa tasarımını tamamla",
+      "content": "Sayfa metinlerini hazırla",
+      "components": "Mobil arayüz bileşenlerini incele",
+      "navigation": "Duyarlı navigasyonu düzelt",
+      "report": "Kampanya raporunu hazırla"
+    }
   }
 }
