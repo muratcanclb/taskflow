@@ -6,12 +6,15 @@
     "calendar": "Calendar",
     "settings": "Settings",
     "workspace": "Workspace",
-    "help": "Help & Support"
+    "help": "Help & Support",
+    "team": "Team"
   },
   "Header": {
     "search": "Search...",
     "createNew": "Create New",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "myWorkspace":"My Workspace",
+    "description":"Manage your work and projects"
   },
   "Dashboard": {
     "title": "Dashboard",
@@ -112,5 +115,43 @@
     "unassigned": "Unassigned",
     "everyone": "Everyone",
     "filter": "Filter by assignee"
+  },
+  "Login": {
+    "tagLine1": "Organize your work.",
+    "tagLine2": "Achieve more.",
+    "description": "Manage your projects, organize tasks and keep your team moving forward with TaskFlow.",
+    "title" : "Welcome",
+    "helpMessage" : "Please enter your information to log in.",
+    "emailAddress":"Email address",
+    "password": "Password",
+    "forgotPassword": "Forgot password",
+    "enterPassword": "Enter your password",
+    "show": "Show",
+    "hide": "Hide",
+    "rememberMe":"Remember me",
+    "signIn":"Sing in",
+    "or":"OR",
+    "continueWithGoogle":"Continue With Google",
+    "dontHaveAccount":"Don't have an account?",
+    "signUp": "Sign Up"
+  },
+  "Register": {
+    "tagLine1": "Start organizing",
+    "tagLine2": "your workflow.",
+    "description": "Hesabınızı oluşturun ve projelerinizin kontrolünü elinize alın. TaskFlow ile görevleri yönetin, ilerlemeyi takip edin ve daha fazlasını başarın.",
+    "task1" : "Organize all your tasks in one place",
+    "task2" : "Track your project progress",
+    "task3" : "Collaborate and stay productive",
+    "title" : "Create an account",
+    "fullName": "Full name",
+    "createPassword":"Create password",
+    "confirmPassword":"Confirm password",
+    "createAccount":"Create account",
+    "agree": "I agree to the",
+    "and":"and",
+    "terms" :"Terms of Service",
+    "privacy":"Privacy Policy",
+    "alreadyHaveAccount":"Already have an account?"
+
   }
 }

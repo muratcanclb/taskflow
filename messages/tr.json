@@ -1,17 +1,20 @@
 {
   "Sidebar": {
-    "dashboard": "Genel Bakış",
-    "boards": "Panolarım",
+    "dashboard": "Gösterge Paneli",
+    "boards": "Panolar",
     "projects": "Projeler",
     "calendar": "Takvim",
     "settings": "Ayarlar",
     "workspace": "Çalışma Alanı",
-    "help": "Yardım ve Destek"
+    "help": "Yardım ve Destek",
+    "team": "Takım"
   },
   "Header": {
     "search": "Ara...",
     "createNew": "Yeni Oluştur",
-    "notifications": "Bildirimler"
+    "notifications": "Bildirimler",
+    "myWorkspace":"Çalışma Alanım",
+    "description":"İşlerinizi ve projelerinizi yönetin"
   },
   "Dashboard": {
     "title": "Genel Bakış",
@@ -112,5 +115,42 @@
     "unassigned": "Atanmamış",
     "everyone": "Herkes",
     "filter": "Kişiye göre filtrele"
+  },
+  "Login": {
+    "tagLine1": "İşinizi organize edin.",
+    "tagLine2": "Daha fazlasını başarın.",
+    "description": "TaskFlow ile projelerinizi yönetin, görevlerinizi düzenleyin ve ekibinizin ilerlemesini sağlayın.",
+    "title" : "Hoşgeldin",
+    "helpMessage" : "Oturum açmak için lütfen bilgilerinizi girin.",
+    "emailAddress":"E-posta adresi",
+    "password": "Şifre",
+    "forgotPassword": "Şifremi Unuttum",
+    "enterPassword": "Şifrenizi girin",
+    "show": "Göster",
+    "hide": "Gizle",
+    "rememberMe":"Beni hatırla",
+    "signIn":"Giriş Yap",
+    "or":"YADA",
+    "continueWithGoogle":"Google hesabınla oturum aç",
+    "dontHaveAccount":"Hesabın yok mu ?",
+    "signUp": "Kayıt ol"
+  },
+  "Register": {
+    "tagLine1": "İş akışınızı",
+    "tagLine2": "düzenlemeye başlayın.",
+    "description": "Hesabınızı oluşturun ve projelerinizin kontrolünü elinize alın. TaskFlow ile görevleri yönetin, ilerlemeyi takip edin ve daha fazlasını başarın.",
+    "task1" : "Tüm görevlerinizi tek bir yerde düzenleyin",
+    "task2" : "Proje ilerlemenizi takip edin",
+    "task3" : "İş birliği yapın ve üretken kalın",
+    "title":"Bir hesap oluşturun",
+    "fullName": "Ad Soyad",
+    "createPassword":"Şifre oluştur",
+    "confirmPassword":"Şifreni doğrula",
+    "createAccount":"Hesap oluştur",
+    "agree": "Kabul ediyorum",
+    "and":"ve",
+    "terms" :"Hizmet Şartları",
+    "privacy":"Gizlilik Politikası",
+    "alreadyHaveAccount":"Zaten bir hesabınız var mı?"
   }
 }

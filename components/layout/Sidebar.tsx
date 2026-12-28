@@ -13,13 +13,9 @@ Plus,
 Zap,
 X,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
-const menuItems = [
-{ label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-{ label: "My Boards", href: "/boards", icon: KanbanSquare },
-{ label: "Projects", href: "/projects", icon: FolderKanban },
-{ label: "Calendar", href: "/calendar", icon: CalendarDays },
-];
+
 
 export default function Sidebar({
 open = false,
@@ -29,7 +25,14 @@ open?: boolean;
 onClose?: () => void;
 }) {
 const pathname = usePathname();
-
+const t = useTranslations("Sidebar");
+const tDashboard = useTranslations("Dashboard");
+const menuItems = [
+{ label: t(`dashboard`), href: "/dashboard", icon: LayoutDashboard },
+{ label: t(`boards`), href: "/boards", icon: KanbanSquare },
+{ label: t(`projects`), href: "/projects", icon: FolderKanban },
+{ label: t(`calendar`), href: "/calendar", icon: CalendarDays },
+];
 return (
 <>
 {open && (
@@ -58,8 +61,7 @@ return (
             T
           </div>
           <div className="text-left">
-            <p className="text-sm font-semibold">TaskFlow Team</p>
-            <p className="text-xs text-gray-400">Free Workspace</p>
+            <p className="text-sm font-semibold">TaskFlow {t(`team`)}</p>
           </div>
         </div>
         <ChevronDown size={16} className="text-gray-400" />
@@ -68,7 +70,7 @@ return (
 
     <div className="px-5">
       <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-[2px] text-gray-500">
-        Workspace
+        {t(`workspace`)}
       </p>
 
       <nav className="space-y-1">
@@ -105,7 +107,7 @@ return (
     <div className="mt-9 px-5">
       <div className="mb-3 flex items-center justify-between px-3">
         <p className="text-[11px] font-semibold uppercase tracking-[2px] text-gray-500">
-          Projects
+          {t(`projects`)}
         </p>
         <button className="text-gray-500 hover:text-white">
           <Plus size={17} />
@@ -115,15 +117,15 @@ return (
       <div className="space-y-2">
         <Link href="/projects" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-gray-400 hover:bg-white/5 hover:text-white">
           <span className="h-2 w-2 rounded-full bg-violet-400" />
-          Website Redesign
+          {tDashboard(`projectNames.Website Redesign`)}
         </Link>
         <Link href="/projects" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-gray-400 hover:bg-white/5 hover:text-white">
           <span className="h-2 w-2 rounded-full bg-cyan-400" />
-          Mobile Application
+          {tDashboard(`projectNames.Mobile Application`)}
         </Link>
         <Link href="/projects" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-gray-400 hover:bg-white/5 hover:text-white">
           <span className="h-2 w-2 rounded-full bg-orange-400" />
-          Marketing Campaign
+          {tDashboard(`projectNames.Marketing Campaign`)}
         </Link>
       </div>
     </div>
